@@ -1,98 +1,164 @@
 
-CREATE DATABASE scholarship_db;
-USE scholarship_db;
+PRAGMA foreign_keys = ON;
 
 -- USERS TABLE
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(100) UNIQUE,
-    password VARCHAR(100),
-    password_hash VARCHAR(255)
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE,
+    password TEXT,
+    password_hash TEXT
 );
 
 -- PASSWORD RESET TOKENS
-CREATE TABLE password_reset_tokens (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    token_hash CHAR(64) NOT NULL UNIQUE,
-    expires_at DATETIME NOT NULL,
-    used_at DATETIME NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 -- STUDENT PROFILE
-CREATE TABLE profiles (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT,
-    full_name VARCHAR(100),
-    email VARCHAR(100),
-    course VARCHAR(100),
-    category VARCHAR(50),
-    current_year VARCHAR(50),
-    cgpa FLOAT,
-    gender VARCHAR(50),
+CREATE TABLE IF NOT EXISTS profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    full_name TEXT,
+    email TEXT,
+    course TEXT,
+    category TEXT,
+    current_year TEXT,
+    cgpa REAL,
+    gender TEXT,
+    family_income INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
 -- SCHOLARSHIPS
-CREATE TABLE scholarships (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(150),
-    min_cgpa FLOAT,
-    max_income INT,
-    category VARCHAR(50),
-    course VARCHAR(100)
+CREATE TABLE IF NOT EXISTS scholarships (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    provider TEXT,
+    description TEXT,
+    website TEXT,
+    min_cgpa REAL,
+    max_income INTEGER,
+    category TEXT,
+    course TEXT,
+    gender TEXT DEFAULT 'Any',
+    level TEXT DEFAULT 'Any'
 );
 
 INSERT INTO scholarships
-(name, min_cgpa, max_income, category, course)
+(name, provider, description, website, min_cgpa, max_income, category, course, gender, level)
 VALUES
-
-('Merit Excellence Scholarship',
- 8.0,
+('Central Sector Scheme of Scholarship (CSSS)',
+ 'Department of Higher Education, India',
+ 'National Scholarship Portal scheme for meritorious college/university students from low-income families.',
+ 'https://scholarships.gov.in/',
+ 7.0,
  800000,
- 'General',
- 'B.Tech'),
+ 'Any',
+ 'Any',
+ 'Any',
+ 'UG'),
 
-('SC/ST Education Support',
+('INSPIRE Scholarship for Higher Education (SHE)',
+ 'DST, Government of India',
+ 'Supports top-performing science students pursuing basic and natural sciences.',
+ 'https://online-inspire.gov.in/',
+ 8.0,
+ NULL,
+ 'Any',
+ 'B.Sc',
+ 'Any',
+ 'UG'),
+
+('AICTE Pragati Scholarship for Girls',
+ 'AICTE',
+ 'Financial support for girls studying in AICTE-approved technical institutions.',
+ 'https://www.aicte-india.org/',
  6.5,
- 600000,
- 'SC/ST',
- 'B.Tech'),
+ 800000,
+ 'Any',
+ 'Engineering/B.Tech',
+ 'Female',
+ 'UG'),
 
-('OBC Higher Studies Grant',
- 7.0,
- 700000,
- 'OBC',
- 'B.Tech'),
-
-('Women in Technology Scholarship',
- 7.5,
- 900000,
- 'General',
- 'B.Tech'),
-
-('Minority Student Aid',
+('AICTE Saksham Scholarship',
+ 'AICTE',
+ 'Scholarship for specially-abled students in technical education.',
+ 'https://www.aicte-india.org/',
  6.0,
- 500000,
- 'Minority',
- 'B.Sc'),
+ 800000,
+ 'Any',
+ 'Engineering/B.Tech',
+ 'Any',
+ 'UG'),
 
-('EWS Academic Assistance',
+('Post Matric Scholarship for SC Students',
+ 'Government of India',
+ 'Financial aid for SC students pursuing post-matric and higher education.',
+ 'https://scholarships.gov.in/',
+ 5.5,
+ 250000,
+ 'SC',
+ 'Any',
+ 'Any',
+ 'UG/PG'),
+
+('Post Matric Scholarship for ST Students',
+ 'Government of India',
+ 'Supports ST students to continue higher and professional studies.',
+ 'https://scholarships.gov.in/',
+ 5.5,
+ 250000,
+ 'ST',
+ 'Any',
+ 'Any',
+ 'UG/PG'),
+
+('Merit Cum Means Scholarship for Minority Students',
+ 'Ministry of Minority Affairs',
+ 'Supports professional and technical studies for minority community students.',
+ 'https://scholarships.gov.in/',
  6.5,
- 400000,
- 'EWS',
- 'B.Sc'),
+ 250000,
+ 'Minority',
+ 'Any',
+ 'Any',
+ 'UG/PG'),
 
-('Post Graduate Merit Scheme',
- 8.2,
- 1000000,
- 'General',
- 'M.Tech'),
+('Reliance Foundation Undergraduate Scholarship',
+ 'Reliance Foundation',
+ 'Merit-based scholarship for first-year undergraduate students in India.',
+ 'https://www.reliancefoundation.org/',
+ 7.5,
+ 1500000,
+ 'Any',
+ 'Any',
+ 'Any',
+ 'UG'),
 
-('Girls Higher Education Support',
+('Aditya Birla Scholarship',
+ 'Aditya Birla Group',
+ 'Prestigious scholarship for high-performing students in top institutes.',
+ 'https://www.adityabirla.com/',
+ 8.5,
+ NULL,
+ 'Any',
+ 'Engineering/B.Tech',
+ 'Any',
+ 'UG/PG'),
+
+('Foundation For Excellence Scholarship',
+ 'Foundation For Excellence',
+ 'Need-based support for meritorious engineering and medical students.',
+ 'https://ffe.org/',
  7.0,
- 600000,
- 'General',
- 'B.Sc');
+ 300000,
+ 'Any',
+ 'Engineering/B.Tech',
+ 'Any',
+ 'UG');
